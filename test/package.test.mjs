@@ -42,6 +42,7 @@ test('patch mounts the settings host and direct Streamable HTTP MCP client', () 
 
   assert.ok(mcpRow, 'mcp row is missing')
   assert.equal(mcpRow.name, '@deepseek-ai/dsh-mcp-client')
+  assert.deepEqual(mcpRow.inject, ['credentials'])
   assert.equal(mcpRow.config?.serverName, 'wechat_devtools')
   assert.equal(mcpRow.config?.transport, 'streamable-http')
   assert.match(mcpRow.config?.url ?? '', /WECHAT_DEVTOOLS_MCP_URL/)

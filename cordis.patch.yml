@@ -15,6 +15,9 @@
 
     - id: wechat-devtools-mcp
       name: '@deepseek-ai/dsh-mcp-client'
+      # Credential templates resolve through ctx.credentials; wait until the
+      # credentials provider is active before this row starts.
+      inject: [credentials]
       config:
         serverName: wechat_devtools
         transport: streamable-http

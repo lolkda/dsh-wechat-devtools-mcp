@@ -1,0 +1,50 @@
+{
+  "name": "@lolkda/dsh-wechat-devtools-mcp",
+  "version": "0.1.0",
+  "description": "WeChat DevTools MCP bundle and settings page for DeepSeek Harness",
+  "license": "MIT",
+  "author": "lolkda",
+  "type": "module",
+  "main": "lib/index.js",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "wechat",
+    "wechat-devtools",
+    "miniprogram",
+    "mcp"
+  ],
+  "files": [
+    "lib",
+    "client",
+    "docs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --check client/client.js && node --test test/*.test.mjs",
+    "pack:check": "npm pack --dry-run",
+    "verify": "npm test && npm run pack:check"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

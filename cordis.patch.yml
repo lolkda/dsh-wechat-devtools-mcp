@@ -1,0 +1,27 @@
+# WeChat Developer Tools MCP + settings page.
+#
+# The first row mounts the Host/Client halves (settings page + Host API).
+# The second row connects DSH directly to the WeChat DevTools Streamable HTTP
+# MCP endpoint, normally exposed on 127.0.0.1:43418 through an SSH reverse
+# tunnel from the Windows machine running WeChat DevTools.
+#
+# Tools are loaded on demand. The MCP token is kept in DSH's credentials
+# service under WECHAT_DEVTOOLS_MCP_TOKEN and substituted by the template
+# below; it is never written into this patch or plugin state.
+
+- insert:
+    - id: dsh-wechat-devtools-mcp
+      name: '@lolkda/dsh-wechat-devtools-mcp'
+
+    - id: wechat-devtools-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: wechat_devtools
+        transport: streamable-http
+        url: !!js process.env.WECHAT_DEVTOOLS_MCP_URL || 'http://127.0.0.1:43418/mcp'
+        headers:
+          Authorization: 'Bearer ${credential:WECHAT_DEVTOOLS_MCP_TOKEN}'
+        expandTemplates: true
+        toolLoading: on-demand
+        failOnStartupError: false
+        toolCallTimeoutMs: 120000
